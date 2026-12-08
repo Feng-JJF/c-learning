@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>变量命名速查 · 打中文出英文</title>
+<style>
+:root{
+  --bg:#0d1117; --panel:#161b22; --panel2:#1c232c; --border:#2a3341;
+  --text:#e6edf3; --muted:#8b98a9; --dim:#5c6b7d;
+  --accent:#58a6ff; --accent2:#7ee787; --warn:#f0883e; --danger:#ff7b72;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:radial-gradient(1200px 600px at 50% -200px,#182030 0%,var(--bg) 60%) fixed;
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",system-ui,sans-serif;
+  font-size:15px; line-height:1.6; padding:32px 20px 80px;
+  -webkit-font-smoothing:antialiased;
+}
+.app{max-width:880px;margin:0 auto}
+header{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+.logo{
+  width:46px;height:46px;flex:0 0 46px;border-radius:12px;
+  background:linear-gradient(145deg,#1f6feb,#58a6ff);
+  display:grid;place-items:center;font-weight:700;font-size:19px;color:#fff;
+  font-family:"Cascadia Code",Consolas,monospace;letter-spacing:-.5px;
+  box-shadow:0 4px 16px rgba(31,111,235,.35);
+}
+h1{margin:0;font-size:19px;font-weight:600;letter-spacing:.2px}
+.sub{margin:2px 0 0;font-size:13px;color:var(--muted)}
+
+.search{
+  display:flex;align-items:center;gap:10px;
+  background:var(--panel);border:1px solid var(--border);border-radius:12px;
+  padding:0 14px;height:52px;transition:border-color .15s,box-shadow .15s;
+}
+.search:focus-within{border-color:#316dca;box-shadow:0 0 0 3px rgba(88,166,255,.12)}
+.search svg{flex:0 0 18px;color:var(--dim)}
+#q{
+  flex:1;background:transparent;border:0;outline:0;color:var(--text);
+  font-size:16px;font-family:inherit;height:100%;
+}
+#q::placeholder{color:#48566a}
+#clear{
+  border:0;background:transparent;color:var(--dim);cursor:pointer;
+  font-size:20px;line-height:1;padding:0 4px;display:none;
+}
+#clear:hover{color:var(--text)}
+
+.quick{margin:12px 0 22px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;color:var(--dim)}
+.quick b{font-weight:400;color:var(--dim);margin-right:2px}
+.qbtn{
+  border:1px solid var(--border);background:var(--panel2);color:var(--muted);
+  border-radius:999px;padding:4px 10px;font-size:12.5px;cursor:pointer;font-family:inherit;
+  transition:.14s;
+}
+.qbtn:hover{border-color:#316dca;color:var(--accent);background:#1b2430}
+
+.block{margin-bottom:22px}
+.block-title{
+  font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--dim);margin:0 0 10px;font-weight:600;
+}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  display:inline-flex;align-items:center;gap:7px;
+  background:var(--panel2);border:1px solid var(--border);border-radius:9px;
+  padding:6px 11px;cursor:pointer;transition:.14s;user-select:none;
+}
+.chip:hover{border-color:#316dca;background:#1b2430}
+.chip .zh{color:var(--muted);font-size:13px}
+.chip .arw{color:var(--dim);font-size:11px}
+.chip .en{color:var(--accent);font-family:"Cascadia Code","JetBrains Mono",Consolas,monospace;font-size:14px}
+.chip.miss{border-color:rgba(255,123,114,.4);background:rgba(255,123,114,.08);cursor:default}
+.chip.miss .zh{color:var(--danger)}
+.chip.miss .en{color:var(--danger);font-size:12px}
+.chip .cyc{color:var(--dim);font-size:10px;margin-left:2px}
+
+.results{display:flex;flex-direction:column;gap:8px}
+.row{
+  display:flex;align-items:center;gap:14px;
+  background:var(--panel);border:1px solid var(--border);border-radius:10px;
+  padding:11px 14px;cursor:pointer;transition:.14s;position:relative;overflow:hidden;
+}
+.row:hover{border-color:#316dca;background:#171f2a}
+.row .style{
+  flex:0 0 96px;font-size:11.5px;letter-spacing:.06em;color:var(--dim);
+  font-family:"Cascadia Code",Consolas,monospace;text-transform:none;
+}
+.row code{
+  flex:1;font-family:"Cascadia Code","JetBrains Mono",Consolas,monospace;
+  font-size:15.5px;color:var(--text);word-break:break-all;line-height:1.5;
+}
+.row .w0{color:#7ee787}
+.row .w1{color:#79c0ff}
+.row .sep{color:#4b5a6d}
+.row .copy{
+  flex:0 0 auto;font-size:11.5px;color:var(--dim);opacity:0;transition:.14s;
+}
+.row:hover .copy{opacity:1}
+.row.done .copy{color:var(--accent2);opacity:1;font-weight:600}
+
+.enlist{display:flex;flex-direction:column;gap:6px}
+.enrow{
+  display:flex;gap:12px;align-items:baseline;
+  background:var(--panel);border:1px solid var(--border);border-radius:9px;padding:9px 13px;
+}
+.enrow .en{font-family:"Cascadia Code",Consolas,monospace;color:var(--accent);font-size:14.5px;flex:0 0 auto}
+.enrow .zh{color:var(--muted);font-size:13.5px}
+
+.empty{
+  color:var(--dim);font-size:13.5px;padding:16px;text-align:center;
+  border:1px dashed var(--border);border-radius:10px;
+}
+.hintbar{margin-top:16px;font-size:12.5px;color:var(--dim);line-height:1.8}
+kbd{
+  background:var(--panel2);border:1px solid var(--border);border-bottom-width:2px;
+  border-radius:5px;padding:1px 6px;font-size:11.5px;font-family:inherit;color:var(--muted);
+}
+#toast{
+  position:fixed;left:50%;bottom:36px;transform:translate(-50%,20px);
+  background:#1f6feb;color:#fff;padding:9px 20px;border-radius:999px;
+  font-size:13.5px;opacity:0;pointer-events:none;transition:.24s;
+  box-shadow:0 8px 24px rgba(0,0,0,.4);z-index:99;
+}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="logo">Aa</div>
+    <div>
+      <h1>变量命名速查</h1>
+      <p class="sub">想不起单词就敲中文，直接给你能用的英文名</p>
+    </div>
+  </header>
+
+  <div class="search">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path>
+    </svg>
+    <input id="q" placeholder="输入中文，例如：用户列表、订单状态、上次登录时间" autocomplete="off" autofocus>
+    <button id="clear" title="清空">×</button>
+  </div>
+
+  <div class="quick" id="quick">
+    <b>试试：</b>
+    <button class="qbtn" data-q="用户列表">用户列表</button>
+    <button class="qbtn" data-q="订单状态">订单状态</button>
+    <button class="qbtn" data-q="是否启用">是否启用</button>
+    <button class="qbtn" data-q="上次登录时间">上次登录时间</button>
+    <button class="qbtn" data-q="错误信息">错误信息</button>
+    <button class="qbtn" data-q="数据库连接">数据库连接</button>
+    <button class="qbtn" data-q="请求参数">请求参数</button>
+    <button class="qbtn" data-q="最大重试次数">最大重试次数</button>
+  </div>
+
+  <div id="out"></div>
+
+  <div class="hintbar">
+    <kbd>Enter</kbd> 复制最常用的一项 &nbsp;·&nbsp; 点击中文词块可切换同义单词 &nbsp;·&nbsp; 敲英文可反向查中文
+  </div>
+</div>
+<div id="toast">已复制</div>
+
+<script>
+/* =========================================================
+   词库：中文 -> 英文候选（第一个为默认）
+   ========================================================= */
+const DICT = {
+/* ── 数据与结构 ── */
+"数据":["data"], "信息":["info","information"], "内容":["content"], "记录":["record","log"],
+"条目":["item","entry"], "列表":["list"], "数组":["array"], "集合":["collection","set"],
+"字典":["dict","dictionary"], "映射":["map"], "队列":["queue"], "栈":["stack"],
+"树":["tree"], "图":["graph"], "节点":["node"], "根":["root"], "叶":["leaf"],
+"父":["parent"], "子":["child"], "兄弟":["sibling"], "索引":["index"], "下标":["index"],
+"键":["key"], "值":["value"], "对":["pair"], "元组":["tuple"], "表":["table"],
+"行":["row"], "列":["column"], "字段":["field"], "属性":["property","attribute"],
+"元素":["element","elem"], "项":["item"], "组":["group"], "块":["block"],
+"片段":["fragment","frag"], "部分":["part"], "全部":["all"], "缓冲区":["buffer","buf"],
+
+/* ── 数量与度量 ── */
+"数量":["count","num"], "数字":["number","num"], "编号":["no"], "序号":["index","seq"],
+"总数":["total"], "总和":["sum"], "大小":["size"], "长度":["length","len"], "宽度":["width"],
+"高度":["height"], "深度":["depth"], "容量":["capacity"], "上限":["limit","max"], "下限":["min"],
+"最大":["max"], "最小":["min"], "平均":["average","avg"], "比例":["ratio"], "比率":["rate"],
+"百分比":["percent"], "概率":["probability"], "权重":["weight"], "分数":["score"],
+"等级":["level"], "优先级":["priority"], "顺序":["order"], "位置":["position","pos"],
+"偏移":["offset"], "起始":["start"], "结束":["end"], "范围":["range"], "区间":["interval"],
+"间隔":["gap"], "周期":["period","cycle"], "时长":["duration"], "次数":["times"],
+"页码":["page"], "步长":["step"], "阈值":["threshold"], "倍数":["factor"],
+
+/* ── 时间 ── */
+"时间":["time"], "日期":["date"], "时间戳":["timestamp"], "延时":["delay"], "超时":["timeout"],
+"截止":["deadline"], "秒":["second","sec"], "分钟":["minute"], "小时":["hour"], "天":["day"],
+"月":["month"], "年":["year"], "周":["week"], "当前":["current","cur"], "上次":["last"],
+"下次":["next"], "最近":["recent"], "今晚":["tonight"],
+
+/* ── 动作（动词） ── */
+"获取":["get","fetch"], "获得":["get"], "设置":["set","setting"], "添加":["add","append"],
+"插入":["insert"], "删除":["delete","remove","deleted"], "移除":["remove"], "更新":["update"],
+"刷新":["refresh"], "修改":["modify","edit"], "创建":["create","build"], "新建":["new","create"],
+"初始化":["init","initialize"], "销毁":["destroy","dispose"], "加载":["load"], "卸载":["unload","unmount"],
+"保存":["save","store"], "读取":["read"], "写入":["write"], "发送":["send"], "接收":["receive","recv"],
+"提交":["submit","commit"], "推送":["push"], "拉取":["pull"], "请求":["request","req"],
+"响应":["response","resp"], "返回":["return","ret"], "调用":["call"], "执行":["execute","exec","run"],
+"处理":["handle","process"], "解析":["parse"], "格式化":["format"], "转换":["convert","transform"],
+"序列化":["serialize"], "反序列化":["deserialize"], "编码":["encode"], "解码":["decode"],
+"加密":["encrypt"], "解密":["decrypt"], "压缩":["compress"], "解压":["decompress"],
+"校验":["validate","verify"], "检查":["check"], "计算":["calculate","calc"], "统计":["count","stat"],
+"合并":["merge"], "拆分":["split"], "截取":["slice"], "替换":["replace"], "查找":["find","search"],
+"搜索":["search"], "查询":["query"], "过滤":["filter"], "匹配":["match"], "比较":["compare"],
+"复制":["copy","clone"], "移动":["move"], "重命名":["rename"], "清空":["clear"], "重置":["reset"],
+"恢复":["restore"], "启动":["start","launch"], "停止":["stop"], "暂停":["pause"],
+"继续":["resume","continue"], "关闭":["close"], "打开":["open"], "连接":["connect"],
+"断开":["disconnect"], "重连":["reconnect"], "订阅":["subscribe"], "发布":["publish"],
+"注册":["register"], "登录":["login"], "退出":["logout","exit"], "授权":["authorize"],
+"认证":["authenticate"], "锁定":["lock"], "解锁":["unlock"], "等待":["wait"], "重试":["retry"],
+"回滚":["rollback"], "回退":["fallback"], "渲染":["render"], "绘制":["draw"], "同步":["sync"],
+"上传":["upload"], "下载":["download"], "导入":["import"], "导出":["export"], "打印":["print"],
+"跟踪":["track","trace"], "监控":["monitor"], "通知":["notify"], "提醒":["remind","alert"],
+"警告":["warn"], "忽略":["ignore"], "跳过":["skip"], "隐藏":["hide"], "显示":["show","display"],
+"选中":["select","selected"], "取消":["cancel"], "确认":["confirm"], "选择":["select","choose"],
+"拖拽":["drag"], "缩放":["zoom","scale"], "滚动":["scroll"], "绑定":["bind"], "解绑":["unbind"],
+"激活":["activate"], "启用":["enable","enabled"], "禁用":["disable","disabled"], "触发":["trigger"],
+"监听":["listen"], "广播":["broadcast"], "转发":["forward"], "注入":["inject"], "拦截":["intercept"],
+"挂载":["mount"], "切换":["toggle","switch"], "点击":["click"], "浏览":["browse","view"],
+"发货":["ship"], "收货":["receive"],
+
+/* ── 状态与标记 ── */
+"状态":["status","state"], "类型":["type"], "类别":["category"], "分类":["category"],
+"标签":["tag","label"], "标记":["flag"], "标识":["id"], "名称":["name"], "标题":["title"],
+"描述":["description","desc"], "注释":["comment"], "说明":["description","desc"], "版本":["version"],
+"别名":["alias"], "前缀":["prefix"], "后缀":["suffix"], "模板":["template"], "占位符":["placeholder"],
+"分隔符":["separator","sep"], "错误":["error","err"], "异常":["exception"], "失败":["fail","failure"],
+"成功":["success"], "提示":["tip","hint"], "消息":["message","msg"], "事件":["event"],
+"回调":["callback"], "结果":["result","res"], "原因":["reason"], "详情":["detail"], "摘要":["summary"],
+"是否":["is","has"], "默认":["default"], "自定义":["custom"], "临时":["temp","tmp"],
+"系统":["system","sys"], "全局":["global"], "本地":["local"], "远程":["remote"],
+"在线":["online"], "离线":["offline"], "可用":["available"], "有效":["valid"], "无效":["invalid"],
+"过期":["expire","expired"], "就绪":["ready"], "空闲":["idle"], "忙碌":["busy"], "草稿":["draft"],
+"已删除":["deleted"], "已发布":["published"], "已启用":["enabled"], "已禁用":["disabled"],
+"已过期":["expired"], "待处理":["pending"], "完成":["done","complete"], "进行中":["processing"],
+
+/* ── 业务 ── */
+"用户":["user"], "客户":["customer","client"], "管理员":["admin"], "账号":["account","acct"],
+"密码":["password","pwd"], "用户名":["username"], "昵称":["nickname"], "头像":["avatar"],
+"邮箱":["email"], "手机":["phone","mobile"], "电话":["phone","tel"], "地址":["address","addr"],
+"城市":["city"], "国家":["country"], "省份":["province"], "地区":["region"], "性别":["gender"],
+"年龄":["age"], "生日":["birthday"], "角色":["role"], "权限":["permission","perm"],
+"团队":["team"], "部门":["department","dept"], "公司":["company"], "员工":["employee","staff"],
+"会员":["member"], "订单":["order"], "商品":["product","goods"], "价格":["price"],
+"金额":["amount"], "费用":["cost","fee"], "折扣":["discount"], "优惠券":["coupon"],
+"库存":["stock","inventory"], "购物车":["cart"], "支付":["payment","pay"], "退款":["refund"],
+"账单":["bill"], "发票":["invoice"], "交易":["transaction"], "余额":["balance"],
+"货币":["currency"], "总额":["total"], "明细":["detail"], "物流":["logistics"], "快递":["express"],
+"评价":["review"], "评论":["comment"], "点赞":["like"], "收藏":["favorite","fav"],
+"分享":["share"], "关注":["follow"], "粉丝":["follower"],
+
+/* ── 界面 ── */
+"页面":["page"], "视图":["view"], "窗口":["window"], "对话框":["dialog"], "按钮":["button","btn"],
+"输入":["input"], "输出":["output","out"], "表单":["form"], "菜单":["menu"], "工具栏":["toolbar"],
+"导航":["nav","navigation"], "头部":["header"], "底部":["footer"], "侧边栏":["sidebar"],
+"容器":["container"], "布局":["layout"], "样式":["style"], "主题":["theme"], "颜色":["color"],
+"背景":["background","bg"], "图标":["icon"], "字体":["font"], "边框":["border"], "阴影":["shadow"],
+"动画":["animation"], "图片":["image","img"], "视频":["video"], "音频":["audio"],
+"文件":["file"], "文件夹":["folder"], "路径":["path"], "目录":["directory","dir"],
+"表格":["table","sheet"], "卡片":["card"], "面板":["panel"], "标签页":["tab"], "弹窗":["popup"],
+"轮播":["carousel"], "分页":["pagination","pager"], "批量":["batch"],
+"上一页":["prev","previous"], "下一页":["next"],
+
+/* ── 架构与工程 ── */
+"组件":["component"], "模块":["module"], "插件":["plugin"], "服务":["service"],
+"接口":["interface","api"], "网关":["gateway"], "中间件":["middleware"], "数据库":["database","db"],
+"数据源":["source","datasource"], "缓存":["cache"], "会话":["session"], "令牌":["token"],
+"证书":["certificate","cert"], "签名":["sign","signature"], "域名":["domain"], "端口":["port"],
+"主机":["host"], "服务器":["server"], "客户端":["client"], "代理":["proxy"], "线程":["thread"],
+"进程":["process","proc"], "任务":["task","job"], "线程池":["pool"], "信号":["signal"],
+"管道":["pipeline","pipe"], "通道":["channel"], "流":["stream"], "包":["package","pkg"],
+"依赖":["dependency","dep"], "环境":["environment","env"], "开发":["dev","development"],
+"测试":["test"], "生产":["prod","production"], "预发布":["staging","stage"], "日志":["log"],
+"报表":["report"], "图表":["chart"], "平台":["platform"], "应用":["app","application"],
+"流程":["flow"], "业务":["business","biz"], "函数":["function","func"], "方法":["method"],
+"对象":["object","obj"], "类":["class"], "实例":["instance"], "变量":["variable","var"],
+"常量":["constant","const"], "参数":["param","parameter"], "选项":["option","opt"],
+"配置":["config","configuration"], "开关":["switch","toggle"], "指令":["command","cmd"],
+"命令":["command","cmd"], "脚本":["script"], "源码":["source","src"],
+
+/* ── 数据类型 ── */
+"字符串":["string","str"], "整数":["integer","int"], "浮点":["float"], "布尔":["boolean","bool"],
+"字符":["char"], "字节":["byte"], "位":["bit"], "空":["null"], "真":["true"], "假":["false"],
+"指针":["pointer","ptr"], "引用":["reference","ref"], "内存":["memory","mem"]
+};
+
+/* =========================================================
+   分词：贪心最长匹配
+   ========================================================= */
+const KEYS = Object.keys(DICT).sort((a,b)=>b.length-a.length);
+const MAXLEN = KEYS.length ? KEYS[0].length : 2;
+
+function tokenize(raw){
+  const chars = raw.replace(/[\s\-_、,，.。?？!！:：;；/]+/g,'').split('');
+  const out = [];
+  let i = 0;
+  while(i < chars.length){
+    let hit = null;
+    for(let len = Math.min(MAXLEN, chars.length - i); len >= 1; len--){
+      const sub = chars.slice(i, i+len).join('');
+      if(DICT[sub]){ hit = sub; break; }
+    }
+    if(hit){
+      out.push({zh:hit, cands:DICT[hit].slice(), pick:0, miss:false});
+      i += hit.length;
+    } else {
+      const last = out[out.length-1];
+      if(last && last.miss){ last.zh += chars[i]; }
+      else { out.push({zh:chars[i], cands:[], pick:0, miss:true}); }
+      i++;
+    }
+  }
+  return out;
+}
+
+/* =========================================================
+   命名风格
+   ========================================================= */
+const cap = w => w.charAt(0).toUpperCase() + w.slice(1);
+const upper = w => w.toUpperCase();
+
+function styles(words){
+  return [
+    {name:'camelCase', parts: words.map((w,i)=> i===0 ? w : cap(w)), sep:''},
+    {name:'PascalCase', parts: words.map(cap), sep:''},
+    {name:'snake_case', parts: words.map(w=>w.toLowerCase()), sep:'_'},
+    {name:'kebab-case', parts: words.map(w=>w.toLowerCase()), sep:'-'},
+    {name:'CONSTANT', parts: words.map(upper), sep:'_'}
+  ].map(s=>{
+    const text = s.sep==='' ? s.parts.join('') : s.parts.join(s.sep);
+    return {name:s.name, text, parts:s.parts, sep:s.sep};
+  });
+}
+
+/* =========================================================
+   选词：处理「是否X」形容词化、相邻重复词
+   ========================================================= */
+function pickWords(tokens){
+  const res = [];
+  let prev = null;
+  for(const t of tokens){
+    if(t.miss){ prev = t; continue; }
+    let w = t.cands[t.pick];
+    // 「是否」后面若有 -ed / -able 形式，优先用形容词（是否启用 -> isEnabled）
+    if(prev && prev.zh === '是否' && t.pick === 0){
+      const adj = t.cands.find(c => c !== t.cands[t.pick] && /(ed|able)$/.test(c));
+      if(adj) w = adj;
+    }
+    // 去掉与前一个词重复的冗余（缓存超时时间 -> cacheTimeout）
+    if(res.length && res[res.length-1].toLowerCase() === w.toLowerCase()){
+      t.shown = null;
+    } else {
+      t.shown = w;
+      res.push(w);
+    }
+    prev = t;
+  }
+  return res;
+}
+
+/* =========================================================
+   渲染
+   ========================================================= */
+const q = document.getElementById('q');
+const out = document.getElementById('out');
+const clearBtn = document.getElementById('clear');
+const toastEl = document.getElementById('toast');
+let state = {tokens:[], mode:''};
+
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function renderChips(tokens){
+  if(!tokens.length) return '';
+  const chips = tokens.map((t,idx)=>{
+    if(t.miss){
+      return `<span class="chip miss"><span class="zh">${esc(t.zh)}</span><span class="en">未收录</span></span>`;
+    }
+    if(t.shown === null) return '';
+    const word = t.shown || t.cands[t.pick];
+    const cyc = t.cands.length > 1 ? `<span class="cyc">⇄${t.cands.length}</span>` : '';
+    return `<span class="chip" data-idx="${idx}" title="${t.cands.join(' / ')}">`
+      + `<span class="zh">${esc(t.zh)}</span><span class="arw">›</span>`
+      + `<span class="en">${esc(word)}</span>${cyc}</span>`;
+  }).join('');
+  return `<div class="block"><p class="block-title">分词</p><div class="chips">${chips}</div></div>`;
+}
+
+function renderResults(words){
+  if(!words.length) return '';
+  const rows = styles(words).map((s,i)=>{
+    const inner = s.parts.map((p,j)=>
+      `<span class="${j%2?'w1':'w0'}">${esc(p)}</span>`
+    ).join(`<span class="sep">${s.sep}</span>`);
+    return `<div class="row" data-copy="${esc(s.text)}">`
+      + `<span class="style">${s.name}</span>`
+      + `<code>${inner}</code>`
+      + `<span class="copy">复制</span></div>`;
+  }).join('');
+  return `<div class="block"><p class="block-title">命名 · 点一下复制</p><div class="results">${rows}</div></div>`;
+}
+
+function renderCN(str){
+  const tokens = tokenize(str);
+  state = {tokens, mode:'cn'};
+  const words = pickWords(tokens);
+  if(!words.length){
+    out.innerHTML = `<div class="empty">词库里没有匹配到，换个说法试试（比如「用户」而不是「使用者」）</div>`;
+    return;
+  }
+  const missNames = tokens.filter(t=>t.miss).map(t=>t.zh).join('、');
+  const note = missNames ? `<div class="hintbar">⚠ 未收录：${esc(missNames)}（已跳过，可在下方输入单独查）</div>` : '';
+  out.innerHTML = renderChips(tokens) + renderResults(words) + note;
+}
+
+function renderEN(str){
+  const s = str.toLowerCase();
+  const hits = [];
+  for(const zh in DICT){
+    if(DICT[zh].some(en => en.toLowerCase() === s || en.toLowerCase().includes(s))){
+      hits.push({zh, en:DICT[zh].join(' / ')});
+    }
+  }
+  state = {tokens:[], mode:'en'};
+  if(!hits.length){
+    out.innerHTML = `<div class="empty">没找到「${esc(str)}」对应的中文</div>`;
+    return;
+  }
+  const list = hits.slice(0,60).map(h=>
+    `<div class="enrow"><span class="en">${esc(h.en)}</span><span class="zh">${esc(h.zh)}</span></div>`
+  ).join('');
+  out.innerHTML = `<div class="block"><p class="block-title">英文 → 中文（${hits.length} 条）</p><div class="enlist">${list}</div></div>`;
+}
+
+function render(){
+  const raw = q.value.trim();
+  clearBtn.style.display = raw ? 'block' : 'none';
+  if(!raw){
+    out.innerHTML = `<div class="empty">在上面输入中文，比如「订单状态」→ orderStatus</div>`;
+    state = {tokens:[], mode:''};
+    return;
+  }
+  if(/[\u4e00-\u9fa5]/.test(raw)) renderCN(raw);
+  else renderEN(raw);
+}
+
+/* =========================================================
+   交互
+   ========================================================= */
+q.addEventListener('input', render);
+
+clearBtn.addEventListener('click', ()=>{ q.value=''; render(); q.focus(); });
+
+document.addEventListener('click', e=>{
+  const qb = e.target.closest('.qbtn');
+  if(qb){ q.value = qb.dataset.q; render(); q.focus(); return; }
+
+  const chip = e.target.closest('.chip');
+  if(chip && !chip.classList.contains('miss')){
+    const idx = +chip.dataset.idx;
+    const t = state.tokens[idx];
+    if(t && t.cands.length > 1){
+      t.pick = (t.pick + 1) % t.cands.length;
+      renderCN(q.value.trim());
+    }
+    return;
+  }
+
+  const row = e.target.closest('.row');
+  if(row){ copyText(row.dataset.copy, row); }
+});
+
+q.addEventListener('keydown', e=>{
+  if(e.key === 'Enter'){
+    const first = out.querySelector('.row');
+    if(first) copyText(first.dataset.copy, first);
+  }
+});
+
+function copyText(text, el){
+  const done = ()=>{
+    toast('已复制 ' + text);
+    if(el){
+      el.classList.add('done');
+      const c = el.querySelector('.copy');
+      if(c) c.textContent = '已复制';
+      setTimeout(()=>{ el.classList.remove('done'); if(c) c.textContent = '复制'; }, 1100);
+    }
+  };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(()=>fallbackCopy(text, done));
+  } else fallbackCopy(text, done);
+}
+
+function fallbackCopy(text, cb){
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.cssText = 'position:fixed;left:-9999px;top:0';
+  document.body.appendChild(ta);
+  ta.select();
+  try{ document.execCommand('copy'); cb(); }catch(err){ toast('复制失败，请手动选中'); }
+  document.body.removeChild(ta);
+}
+
+let toastTimer;
+function toast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=> toastEl.classList.remove('on'), 1400);
+}
+
+render();
+</script>
+</body>
+</html>
