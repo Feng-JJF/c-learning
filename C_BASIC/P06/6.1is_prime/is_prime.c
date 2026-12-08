@@ -11,11 +11,9 @@ int main(){
 }
 
 int is_prime(int n){
-    int prime_flag = 0;
     for(int i = 2; i <= n / i; i++)
     {
-        if(n % i == 0)prime_flag = 1;
+        if(n % i == 0) return 0;
     }
-    if(prime_flag)return 1;
-    else return 0;
+    return 1;
 }
