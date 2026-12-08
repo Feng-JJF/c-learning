@@ -6,7 +6,7 @@ int min_array(int a[], int n);
 
 int main(){
     int n,a[100];
-    if(scanf("%d",&n) != 1 || n < 1){printf("invalid\n");return 0;}
+    if(scanf("%d",&n) != 1 || n < 1 || n > 100){printf("invalid\n");return 0;}
     for(int i = 0; i < n; i++)
     {
         if(scanf("%d",&a[i]) != 1){printf("invalid\n");return 0;}
